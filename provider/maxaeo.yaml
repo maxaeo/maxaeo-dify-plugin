@@ -1,0 +1,54 @@
+identity:
+  author: maxaeo
+  name: maxaeo
+  label:
+    en_US: MaxAEO AI Visibility
+    zh_Hans: MaxAEO AI 可见度
+  description:
+    en_US: Ask real AI platforms (ChatGPT, Perplexity, Gemini, Doubao, DeepSeek and more) a question and get the answer, its sources, and whether your brand is mentioned.
+    zh_Hans: 向真实的 AI 平台（ChatGPT、Perplexity、Gemini、豆包、DeepSeek 等）提问，拿到回答原文、引用来源，并查看品牌有没有被提到。
+  icon: icon.png
+  tags:
+    - search
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: MaxAEO API key
+      zh_Hans: MaxAEO API Key
+    placeholder:
+      en_US: Paste your API key (starts with gdev_)
+      zh_Hans: 粘贴 API Key（以 gdev_ 开头）
+    help:
+      en_US: Create a key in the MaxAEO developer console. New accounts get 100 free credits.
+      zh_Hans: 在 MaxAEO 开发者控制台创建 Key。新账号赠送 100 点。
+    url: https://maxaeo.ai/developers/?utm_source=dify&utm_medium=plugin&utm_campaign=maxaeo
+  base_url:
+    type: select
+    required: false
+    default: https://maxaeo.ai/geoapi/geodata/developer
+    label:
+      en_US: API region
+      zh_Hans: API 区域
+    help:
+      en_US: Both regions accept the same key. Pick the one closer to your Dify server.
+      zh_Hans: 两个区域用同一个 Key，选离你的 Dify 服务器近的一个。
+    options:
+      - value: https://maxaeo.ai/geoapi/geodata/developer
+        label:
+          en_US: International (maxaeo.ai)
+          zh_Hans: 国际（maxaeo.ai）
+      - value: https://maxaeo.cn/geoapi/geodata/developer
+        label:
+          en_US: China mainland (maxaeo.cn)
+          zh_Hans: 中国大陆（maxaeo.cn）
+tools:
+  - tools/ask_ai_platform.yaml
+  - tools/get_task_result.yaml
+  - tools/check_brand_visibility.yaml
+  - tools/list_platforms.yaml
+extra:
+  python:
+    source: provider/maxaeo.py

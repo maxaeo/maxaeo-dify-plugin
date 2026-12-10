@@ -1,0 +1,38 @@
+version: 0.0.1
+type: plugin
+author: maxaeo
+name: maxaeo
+label:
+  en_US: MaxAEO AI Visibility
+  zh_Hans: MaxAEO AI 可见度
+description:
+  en_US: Ask real AI platforms (ChatGPT, Perplexity, Gemini, Doubao, DeepSeek and more) a question and get the answer, its sources, and whether your brand is mentioned.
+  zh_Hans: 向真实的 AI 平台（ChatGPT、Perplexity、Gemini、豆包、DeepSeek 等）提问，拿到回答原文、引用来源，并查看品牌有没有被提到。
+icon: icon.png
+tags:
+  - search
+  - business
+resource:
+  memory: 268435456
+plugins:
+  tools:
+    - provider/maxaeo.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: "2026-11-25T10:00:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/maxaeo/maxaeo-dify-plugin
+contact: support@maxaeo.ai
+network:
+  domains:
+    - maxaeo.ai
+    - maxaeo.cn
+verified: false

@@ -1,0 +1,99 @@
+identity:
+  name: check_brand_visibility
+  author: maxaeo
+  label:
+    en_US: Check Brand Visibility
+    zh_Hans: 查品牌 AI 可见度
+description:
+  human:
+    en_US: Ask the same question on up to 8 AI platforms and see on which ones your brand is mentioned and your website is cited. The estimated cost is shown in the result.
+    zh_Hans: 在最多 8 个 AI 平台问同一个问题，看哪些平台提到了你的品牌、引用了你的网站。结果里会写预计扣点。
+  llm: >
+    Check whether a brand appears in real AI answers. Asks one question on several AI platforms (up to 8) and returns,
+    per platform, whether the brand or an alias is mentioned, whether the given domain is among the cited sources,
+    and a share link, plus a Markdown summary. Each platform is a paid task (3 credits on most platforms).
+    For platforms that are not done yet, call get_task_result with the returned task_id.
+parameters:
+  - name: brand
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Brand
+      zh_Hans: 品牌名
+    human_description:
+      en_US: The brand name to look for in the answers.
+      zh_Hans: 要在回答里找的品牌名。
+    llm_description: The brand name to look for in the answers.
+  - name: aliases
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Aliases
+      zh_Hans: 别名
+    human_description:
+      en_US: Other names for the brand, separated by commas.
+      zh_Hans: 品牌的其他叫法，用逗号分隔。
+    llm_description: Optional other names of the brand (product names, other languages), comma separated.
+  - name: domain
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Website domain
+      zh_Hans: 网站域名
+    human_description:
+      en_US: Your website, for example example.com. Used to check whether the answers cite it.
+      zh_Hans: 你的网站，例如 example.com。用来看回答有没有引用它。
+    llm_description: Optional brand website domain such as example.com. Subdomains count as a match.
+  - name: question
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Question
+      zh_Hans: 问题
+    human_description:
+      en_US: A question a buyer would ask, for example "which project management tool fits a small team". Avoid putting the brand name in it.
+      zh_Hans: 用户会问的问题，例如「小团队用什么项目管理工具好」。问题里尽量不要带品牌名。
+    llm_description: A question a potential customer would ask an AI assistant. Do not include the brand name, so the result shows whether the AI recommends it on its own.
+  - name: platforms
+    type: string
+    required: false
+    default: doubao,deepseek,chatgpt,perplexity
+    form: llm
+    label:
+      en_US: Platforms
+      zh_Hans: 平台
+    human_description:
+      en_US: "Platform IDs separated by commas, up to 8. Run List Platforms to see IDs and prices."
+      zh_Hans: 平台 ID，用逗号分隔，最多 8 个。用「平台列表」查看 ID 和价格。
+    llm_description: "Comma separated platform IDs, up to 8. Valid IDs: doubao, deepseek, kimi, yuanbao, qianwen, wenxin, zhipu, xunfei, metaso, xiaohongshu, chatgpt, gemini, claude, perplexity, copilot, grok, google-ai-mode, google-ai-overview."
+  - name: wait
+    type: boolean
+    required: false
+    default: true
+    form: form
+    label:
+      en_US: Wait for the answer
+      zh_Hans: 等待回答
+    human_description:
+      en_US: On, the tool waits for the answer up to the max wait time. Off, it returns the task ID right away.
+      zh_Hans: 打开时，工具最多等待「最长等待秒数」拿回答；关闭时，提交后立即返回任务 ID。
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 240
+    min: 0
+    max: 300
+    form: form
+    label:
+      en_US: Max wait (seconds)
+      zh_Hans: 最长等待秒数
+    human_description:
+      en_US: How long to wait before returning the task ID, 0 to 300. If the answer is not ready by then, use Get Task Result later.
+      zh_Hans: 返回任务 ID 前最多等多久，0 到 300 秒。到时还没出结果，之后用「获取任务结果」取回。
+extra:
+  python:
+    source: tools/check_brand_visibility.py

@@ -1,0 +1,18 @@
+identity:
+  name: list_platforms
+  author: maxaeo
+  label:
+    en_US: List Platforms
+    zh_Hans: 平台列表
+description:
+  human:
+    en_US: List the AI platforms you can ask, with status, price in credits, and 24-hour success rate. Free.
+    zh_Hans: 列出可以提问的 AI 平台，以及状态、点数单价和近 24 小时成功率。免费。
+  llm: >
+    List the AI platforms MaxAEO can ask, with platform ID, region (domestic = China, overseas), status
+    (normal, degraded, maintenance), credits per successful task (p2 standard, p1 priority), and 24-hour success rate.
+    Free. Use it to pick platforms and estimate cost before asking.
+parameters: []
+extra:
+  python:
+    source: tools/list_platforms.py

@@ -1,0 +1,28 @@
+identity:
+  name: get_task_result
+  author: maxaeo
+  label:
+    en_US: Get Task Result
+    zh_Hans: 获取任务结果
+description:
+  human:
+    en_US: Fetch the status and answer of a task by its task ID. Free.
+    zh_Hans: 按任务 ID 查询状态和回答。免费。
+  llm: >
+    Fetch a MaxAEO task by task_id (returned by ask_ai_platform or check_brand_visibility) and return its status,
+    answer, sources, and share link. Free. Use it when an earlier result was not done yet.
+parameters:
+  - name: task_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Task ID
+      zh_Hans: 任务 ID
+    human_description:
+      en_US: The task ID, starting with task_.
+      zh_Hans: 任务 ID，以 task_ 开头。
+    llm_description: The task_id returned earlier, starting with task_.
+extra:
+  python:
+    source: tools/get_task_result.py
