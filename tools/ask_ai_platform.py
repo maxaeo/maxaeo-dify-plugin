@@ -16,7 +16,7 @@ class AskAIPlatformTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         client = client_from(self)
         question = str(tool_parameters.get("question") or "").strip()
-        platform = str(tool_parameters.get("platform") or "doubao").strip().lower()
+        platform = str(tool_parameters.get("platform") or "chatgpt").strip().lower()
         wait = as_bool(tool_parameters.get("wait"), True)
         max_wait = as_int(tool_parameters.get("max_wait_seconds"), DEFAULT_WAIT, 0, MAX_WAIT)
 

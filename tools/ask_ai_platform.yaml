@@ -9,7 +9,7 @@ description:
     en_US: Ask one AI platform a question for real and get its answer, sources, and share link. Costs credits only when it succeeds (3 on most platforms).
     zh_Hans: 到一个 AI 平台真实提问，拿到回答原文、引用来源和分享链接。成功才扣点（多数平台 3 点）。
   llm: >
-    Ask a real AI assistant or AI search platform (for example ChatGPT, Perplexity, Gemini, Doubao, DeepSeek) one question
+    Ask a real AI assistant or AI search platform (for example ChatGPT, Perplexity, Gemini, Claude) one question
     and return its actual answer in Markdown, the sources it used (cited true/false/null), and a share link.
     Each call submits a new paid task. If the result says the task is not done, call get_task_result with the
     task_id instead of asking again.
@@ -26,90 +26,17 @@ parameters:
       zh_Hans: 要问的问题，最多 4096 个字符。
     llm_description: The exact question to ask the AI platform, written the way a real user would ask it. Up to 4096 characters.
   - name: platform
-    type: select
+    type: string
     required: true
-    default: doubao
+    default: chatgpt
     form: llm
     label:
       en_US: Platform
       zh_Hans: 平台
     human_description:
-      en_US: Which AI platform to ask.
-      zh_Hans: 向哪个 AI 平台提问。
-    llm_description: "Platform ID. One of: doubao, deepseek, kimi, yuanbao, qianwen, wenxin, zhipu, xunfei, metaso, xiaohongshu, chatgpt, gemini, claude, perplexity, copilot, grok, google-ai-mode, google-ai-overview."
-    options:
-      - value: doubao
-        label:
-          en_US: Doubao
-          zh_Hans: 豆包
-      - value: deepseek
-        label:
-          en_US: DeepSeek
-          zh_Hans: DeepSeek
-      - value: kimi
-        label:
-          en_US: Kimi
-          zh_Hans: Kimi
-      - value: yuanbao
-        label:
-          en_US: Tencent Yuanbao
-          zh_Hans: 腾讯元宝
-      - value: qianwen
-        label:
-          en_US: Qwen
-          zh_Hans: 千问
-      - value: wenxin
-        label:
-          en_US: ERNIE Bot
-          zh_Hans: 文心一言
-      - value: zhipu
-        label:
-          en_US: Zhipu Qingyan
-          zh_Hans: 智谱清言
-      - value: xunfei
-        label:
-          en_US: iFlytek Spark
-          zh_Hans: 讯飞星火
-      - value: metaso
-        label:
-          en_US: Metaso AI Search
-          zh_Hans: 秘塔 AI 搜索
-      - value: xiaohongshu
-        label:
-          en_US: Xiaohongshu Diandian
-          zh_Hans: 小红书点点
-      - value: chatgpt
-        label:
-          en_US: ChatGPT
-          zh_Hans: ChatGPT
-      - value: gemini
-        label:
-          en_US: Gemini
-          zh_Hans: Gemini
-      - value: claude
-        label:
-          en_US: Claude
-          zh_Hans: Claude
-      - value: perplexity
-        label:
-          en_US: Perplexity
-          zh_Hans: Perplexity
-      - value: copilot
-        label:
-          en_US: Copilot
-          zh_Hans: Copilot
-      - value: grok
-        label:
-          en_US: Grok
-          zh_Hans: Grok
-      - value: google-ai-mode
-        label:
-          en_US: Google AI Mode
-          zh_Hans: Google AI Mode
-      - value: google-ai-overview
-        label:
-          en_US: Google AI Overviews
-          zh_Hans: Google AI 概览
+      en_US: "Platform ID, for example chatgpt, perplexity, gemini, claude, copilot, grok, google-ai-mode or google-ai-overview. Run List Platforms for all IDs."
+      zh_Hans: 平台 ID，例如 doubao（豆包）、yuanbao（腾讯元宝）、qianwen（千问）、chatgpt、perplexity。全部 ID 用「平台列表」查看。
+    llm_description: "Platform ID, for example chatgpt, perplexity, gemini, claude, copilot, grok, google-ai-mode, google-ai-overview. Any ID returned by list_platforms is accepted."
   - name: wait
     type: boolean
     required: false

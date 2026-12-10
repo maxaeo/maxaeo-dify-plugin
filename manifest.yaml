@@ -6,8 +6,8 @@ label:
   en_US: MaxAEO AI Visibility
   zh_Hans: MaxAEO AI 可见度
 description:
-  en_US: Ask real AI platforms (ChatGPT, Perplexity, Gemini, Doubao, DeepSeek and more) a question and get the answer, its sources, and whether your brand is mentioned.
-  zh_Hans: 向真实的 AI 平台（ChatGPT、Perplexity、Gemini、豆包、DeepSeek 等）提问，拿到回答原文、引用来源，并查看品牌有没有被提到。
+  en_US: Ask real AI platforms (ChatGPT, Perplexity, Gemini, Claude and more) a question and get the answer, its sources, and whether your brand is mentioned.
+  zh_Hans: 向真实的 AI 平台（豆包、腾讯元宝、ChatGPT、Perplexity 等）提问，拿到回答原文、引用来源，并查看品牌有没有被提到。
 icon: icon.png
 tags:
   - search
@@ -34,5 +34,4 @@ contact: support@maxaeo.ai
 network:
   domains:
     - maxaeo.ai
-    - maxaeo.cn
 verified: false

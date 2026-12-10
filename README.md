@@ -2,7 +2,7 @@
 
 Ask real AI platforms a question from your Dify app and get the actual answer, the sources the platform used, and a share link. Check whether your brand is mentioned and whether your website is cited.
 
-Supported platforms include ChatGPT, Perplexity, Gemini, Claude, Copilot, Grok, Google AI Mode, Google AI Overviews, Doubao, DeepSeek, Kimi, Tencent Yuanbao, Qwen, ERNIE Bot and more. Run **List Platforms** for the current list.
+Supported platforms include ChatGPT, Perplexity, Gemini, Claude, Copilot, Grok, Google AI Mode and Google AI Overviews. Run **List Platforms** for the current list.
 
 ## Tools
 
@@ -19,8 +19,7 @@ Each tool returns a `text` output (readable summary) and a `json` output (struct
 
 1. Sign in to the [MaxAEO developer console](https://maxaeo.ai/developers/?utm_source=dify&utm_medium=plugin&utm_campaign=maxaeo) and create an API key. Keys start with `gdev_`.
 2. New accounts get 100 free credits. A standard run costs 3 credits on most platforms (some platforms cost more; see List Platforms). Only successful tasks are billed. Top up at [maxaeo.ai/developers/pricing](https://maxaeo.ai/developers/pricing).
-3. In Dify, install the plugin, open **MaxAEO AI Visibility**, and paste the API key.
-4. Optional: set **API region** to China mainland if your Dify server is in mainland China. Both regions accept the same key.
+3. In Dify, install the plugin, open **MaxAEO AI Visibility**, and paste the API key. Keep the default **API endpoint**.
 
 Saving the credential calls the free platform list endpoint, so a wrong key is reported right away.
 
@@ -72,16 +71,13 @@ How long an answer takes depends on the platform and the queue. The tools wait u
 - `brand` (required) and `aliases` (optional, comma separated)
 - `domain` (optional), for example `acme.com`; subdomains count
 - `question` (required); leave the brand name out of it to see whether the AI recommends the brand on its own
-- `platforms`: comma separated IDs, default `doubao,deepseek,chatgpt,perplexity`, up to 8
+- `platforms`: comma separated IDs, default `chatgpt,perplexity`, up to 8
 
 The tool reads current prices first and reports `estimated_cost_credits` (sum of standard prices). Platforms in maintenance are skipped and not billed. Up to 5 platforms are asked at the same time.
 
 ## Connection requirements
 
-The plugin sends HTTPS POST requests to one endpoint, chosen by the API region setting:
-
-- International: `https://maxaeo.ai/geoapi/geodata/developer`
-- China mainland: `https://maxaeo.cn/geoapi/geodata/developer`
+The plugin sends HTTPS POST requests to one endpoint: `https://maxaeo.ai/geoapi/geodata/developer`.
 
 The API key is sent only in the `Authorization: Bearer` header to that endpoint. No other hosts are contacted. All requests have timeouts.
 

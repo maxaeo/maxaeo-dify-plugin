@@ -61,15 +61,15 @@ parameters:
   - name: platforms
     type: string
     required: false
-    default: doubao,deepseek,chatgpt,perplexity
+    default: chatgpt,perplexity
     form: llm
     label:
       en_US: Platforms
       zh_Hans: 平台
     human_description:
       en_US: "Platform IDs separated by commas, up to 8. Run List Platforms to see IDs and prices."
-      zh_Hans: 平台 ID，用逗号分隔，最多 8 个。用「平台列表」查看 ID 和价格。
-    llm_description: "Comma separated platform IDs, up to 8. Valid IDs: doubao, deepseek, kimi, yuanbao, qianwen, wenxin, zhipu, xunfei, metaso, xiaohongshu, chatgpt, gemini, claude, perplexity, copilot, grok, google-ai-mode, google-ai-overview."
+      zh_Hans: 平台 ID，用逗号分隔，最多 8 个，例如 doubao,yuanbao,chatgpt。用「平台列表」查看 ID 和价格。
+    llm_description: "Comma separated platform IDs, up to 8. For example chatgpt, perplexity, gemini, claude, copilot, grok, google-ai-mode, google-ai-overview. Any ID returned by list_platforms is accepted."
   - name: wait
     type: boolean
     required: false

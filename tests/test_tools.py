@@ -185,7 +185,13 @@ def test_brand_check_end_to_end(http, clock):
     http.handler("/task/submit", answers)
     text, data = run_tool(
         CheckBrandVisibilityTool,
-        {"brand": "Acme", "aliases": "Acme Cloud, 艾克美", "domain": "https://www.acme.io/", "question": "best cloud?"},
+        {
+            "brand": "Acme",
+            "aliases": "Acme Cloud, 艾克美",
+            "domain": "https://www.acme.io/",
+            "question": "best cloud?",
+            "platforms": "doubao,deepseek,chatgpt,perplexity",
+        },
     )
     rows = {r["platform"]: r for r in data["platforms"]}
     assert data["estimated_cost_credits"] == 12
@@ -279,3 +285,10 @@ def test_provider_rejects_bad_key(http, clock):
 def test_provider_requires_key(http, clock):
     with pytest.raises(ToolProviderCredentialValidationError):
         MaxAEOProvider().validate_credentials({"api_key": ""})
+
+
+def test_brand_check_default_platforms(http, clock):
+    http.on("/platforms/get", CATALOG)
+    http.handler("/task/submit", answers)
+    _, data = run_tool(CheckBrandVisibilityTool, {"brand": "Acme", "question": "best cloud?"})
+    assert [r["platform"] for r in data["platforms"]] == ["chatgpt", "perplexity"]

@@ -9,7 +9,7 @@ from .common import client_from, emit, emit_error
 from .maxaeo_client import MAX_QUESTION_CHARS, POLL_INTERVAL, TERMINAL, MaxAEOClient, MaxAEOError, explain
 from .results import as_bool, as_int, brand_row, brand_text, normalize_domain, split_list
 
-DEFAULT_PLATFORMS = "doubao,deepseek,chatgpt,perplexity"
+DEFAULT_PLATFORMS = "chatgpt,perplexity"
 MAX_PLATFORMS = 8
 MAX_PARALLEL = 5
 DEFAULT_WAIT = 240
